@@ -97,6 +97,8 @@ def reset_baseline():
         "employees": 25, "remote": "Moderate", "cloud": "Moderate", "sensitive": "Moderate",
         "profile_mode": "Project baseline",
     })
+    # Restore the sensitivity slider to the project's baseline scenario.
+    st.session_state["risk_weight_pct"] = 40
     for i, control in enumerate(CONTROLS):
         for j, value in enumerate(BASELINE[control]):
             st.session_state[f"rating_{i}_{j}"] = value
@@ -164,7 +166,7 @@ with tab2:
         st.dataframe(pd.DataFrame({"Criterion": CRITERIA, "Weight": ["20%"] * 5}), hide_index=True, use_container_width=True)
     with right:
         st.markdown("**Risk-prioritised sensitivity scenario**")
-        risk_weight_pct = st.slider("Risk coverage weight", 20, 60, 40, 5)
+        risk_weight_pct = st.slider("Risk coverage weight", 20, 60, 40, 5, key="risk_weight_pct")
         risk_weight = risk_weight_pct / 100
         remaining_weight = (1 - risk_weight) / 4
         sensitivity_weights = [risk_weight] + [remaining_weight] * 4
